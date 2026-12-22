@@ -1,0 +1,10 @@
+{
+  "name": "CobrAF", "short_name": "CobrAF",
+  "description": "Clientes, trabajos y cobros, con el siguiente paso siempre a la vista.",
+  "lang": "es-ES", "start_url": "/proyecto/cobraf/", "scope": "/proyecto/cobraf/",
+  "display": "standalone", "background_color": "#090909", "theme_color": "#090909",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

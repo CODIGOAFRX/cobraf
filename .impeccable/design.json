@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T09:19:45.722Z",
+  "title": "Design System: CobrAF",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Negro de pantalla",
+        "canonical": "#090909",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "raise": {
+        "role": "neutral",
+        "displayName": "Grafito",
+        "canonical": "#232325",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "raise-2": {
+        "role": "neutral",
+        "displayName": "Grafito encendido",
+        "canonical": "#303033",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Filete",
+        "canonical": "#262628",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Borde de control",
+        "canonical": "#7a7a7f",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#f1f1f2",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "mut": {
+        "role": "neutral",
+        "displayName": "Tinta apagada",
+        "canonical": "#a6a6aa",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "light": {
+        "role": "primary",
+        "displayName": "Blanco de señal",
+        "canonical": "#ececee",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "white": {
+        "role": "primary",
+        "displayName": "Blanco puro",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#dcdcde",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Papel de botón",
+        "canonical": "#c6c6c9",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "paper-3": {
+        "role": "neutral",
+        "displayName": "Papel pulsable",
+        "canonical": "#b6b6ba",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "paper-ink": {
+        "role": "neutral",
+        "displayName": "Tinta de papel",
+        "canonical": "#0a0a0a",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "paper-mut": {
+        "role": "neutral",
+        "displayName": "Tinta de papel apagada",
+        "canonical": "#48484c",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "paper-edge": {
+        "role": "neutral",
+        "displayName": "Borde de papel",
+        "canonical": "#77777c",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Hoja de presupuesto",
+        "canonical": "#f4f4f5",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "tone-1": {
+        "role": "neutral",
+        "displayName": "Tono de nombre 1",
+        "canonical": "#c4c4c8",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "tone-2": {
+        "role": "neutral",
+        "displayName": "Tono de nombre 2",
+        "canonical": "#a9a9ad",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "tone-3": {
+        "role": "neutral",
+        "displayName": "Tono de nombre 3",
+        "canonical": "#939397",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "tone-4": {
+        "role": "neutral",
+        "displayName": "Tono de nombre 4",
+        "canonical": "#838388",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      },
+      "tone-5": {
+        "role": "neutral",
+        "displayName": "Tono de nombre 5",
+        "canonical": "#77777c",
+        "tonalRamp": [
+          "#090909",
+          "#232325",
+          "#48484c",
+          "#77777c",
+          "#939397",
+          "#b6b6ba",
+          "#dcdcde",
+          "#f4f4f5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "El total por cobrar de la portada."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Cliente en la ficha, formularios y acceso."
+      },
+      "name": {
+        "displayName": "Name",
+        "purpose": "Nombres en las listas de trabajos y clientes."
+      },
+      "page": {
+        "displayName": "Page",
+        "purpose": "Título de las pantallas de lista."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Apartados de la ficha y de la cuenta."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos, fechas, ayudas y botones."
+      }
+    },
+    "shadows": [
+      {
+        "name": "aviso-flotante",
+        "value": "0 12px 32px rgb(0 0 0 / .5)",
+        "purpose": "Sólo el aviso inferior."
+      }
+    ],
+    "motion": [
+      {
+        "name": "out",
+        "value": "cubic-bezier(.23, 1, .32, 1)",
+        "purpose": "Pulsación, diálogo y aviso."
+      },
+      {
+        "name": "state",
+        "value": ".15s ease",
+        "purpose": "Cambios de fondo y de texto."
+      },
+      {
+        "name": "press",
+        "value": ".16s",
+        "purpose": "Escala 0.97 al pulsar un botón."
+      },
+      {
+        "name": "dialog",
+        "value": ".22s entrada, .16s salida",
+        "purpose": "Diálogo: fundido y 8px."
+      },
+      {
+        "name": "campo",
+        "value": "620ms + 260ms de escalonado, 1 - (1 - t)^4",
+        "purpose": "Viaje de los píxeles al cambiar un cobro."
+      },
+      {
+        "name": "reduced",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "El campo salta al final; se quitan los desplazamientos y queda el fundido."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mediana",
+        "value": "1180px"
+      },
+      {
+        "name": "movil",
+        "value": "860px"
+      },
+      {
+        "name": "estrecha",
+        "value": "460px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La acción principal sobre negro.",
+      "html": "<button class=\"ds-pri\">Nuevo trabajo</button>",
+      "css": ".ds-pri{font-family:\"Host Grotesk\",ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:3px;font-size:.9375rem;font-weight:500;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,transform .16s var(--out);background:var(--light);color:var(--paper-ink)}.ds-pri:hover{background:#fff}.ds-pri:active{transform:scale(.97)}.ds-pri:focus-visible{outline:2px solid var(--light);outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-pri:active{transform:none}}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "El resto de acciones sobre negro.",
+      "html": "<button class=\"ds-btn\">Hecho</button>",
+      "css": ".ds-btn{font-family:\"Host Grotesk\",ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:3px;font-size:.9375rem;font-weight:500;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,transform .16s var(--out);background:var(--raise);color:var(--ink)}.ds-btn:hover{background:var(--raise-2)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--light);outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-btn:active{transform:none}}"
+    },
+    {
+      "name": "Botones sobre papel",
+      "kind": "button",
+      "refersTo": "button-paper-primary",
+      "description": "Acción principal y secundaria donde se escribe.",
+      "html": "<div class=\"ds-foot\"><button class=\"ds-ink\">Abrir en el correo</button><button class=\"ds-soft\">Copiar</button></div>",
+      "css": ".ds-foot{display:flex;flex-wrap:wrap;gap:8px;padding:28px;background:var(--paper)}.ds-ink{font-family:\"Host Grotesk\",ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:3px;font-size:.9375rem;font-weight:500;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,transform .16s var(--out);background:var(--paper-ink);color:#fff}.ds-ink:hover{background:#2c2c2f}.ds-ink:active{transform:scale(.97)}.ds-ink:focus-visible{outline:2px solid var(--paper-ink);outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-ink:active{transform:none}}.ds-soft{font-family:\"Host Grotesk\",ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:3px;font-size:.9375rem;font-weight:500;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,transform .16s var(--out);background:var(--paper-2);color:var(--paper-ink)}.ds-soft:hover{background:var(--paper-3)}.ds-soft:active{transform:scale(.97)}.ds-soft:focus-visible{outline:2px solid var(--paper-ink);outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-soft:active{transform:none}}"
+    },
+    {
+      "name": "Etiqueta de vencido",
+      "kind": "chip",
+      "refersTo": "tag-overdue",
+      "description": "Sólo para dinero vencido, siempre con texto.",
+      "html": "<span class=\"ds-tag\">Vencido hace 4 días</span>",
+      "css": ".ds-tag{font-family:\"Host Grotesk\",ui-sans-serif,system-ui,sans-serif;display:inline-block;padding:3px 8px;border-radius:2px;background:var(--light);color:var(--paper-ink);font-weight:500;font-size:.875rem;white-space:nowrap}"
+    },
+    {
+      "name": "Filtros",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtros de lista; el elegido toma fondo y peso.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Abiertos</button><button class=\"ds-chip\" aria-pressed=\"false\">Terminados</button></div>",
+      "css": ".ds-chips{display:flex;gap:6px}.ds-chip{font-family:\"Host Grotesk\",ui-sans-serif,system-ui,sans-serif;min-height:44px;padding:0 14px;border:0;border-radius:3px;background:none;color:var(--mut);font-size:.9375rem;cursor:pointer;transition:background-color .15s ease,color .15s ease}.ds-chip:hover{color:#fff}.ds-chip[aria-pressed=true]{background:var(--raise);color:#fff;font-weight:500}.ds-chip:focus-visible{outline:2px solid var(--light);outline-offset:3px}"
+    },
+    {
+      "name": "Campo sobre papel",
+      "kind": "input",
+      "refersTo": "input-paper",
+      "description": "Rótulo visible, borde fino y error por grosor y texto.",
+      "html": "<div class=\"ds-paper\"><label class=\"ds-field\">Cliente<input value=\"Estudio Albor\"></label><label class=\"ds-field\">Trabajo<input aria-invalid=\"true\"><b>Ponle un nombre al trabajo</b></label></div>",
+      "css": ".ds-paper{font-family:\"Host Grotesk\",ui-sans-serif,system-ui,sans-serif;display:grid;gap:18px;padding:28px;background:var(--paper);color:var(--paper-ink)}.ds-field{display:grid;gap:6px;font-size:.9375rem;color:var(--paper-mut)}.ds-field input{font:inherit;font-size:1rem;color:var(--paper-ink);min-height:48px;padding:11px 13px;border:1px solid var(--paper-edge);border-radius:3px;background:#ececee}.ds-field input[aria-invalid=true]{border:2px solid currentColor}.ds-field input:focus-visible{outline:2px solid var(--paper-ink);outline-offset:3px}.ds-field b{font-weight:600;color:var(--paper-ink)}"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "description": "La sección actual va en blanco y peso 500.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Hoy</a><a href=\"#\">Trabajos</a><a href=\"#\">Clientes</a><a href=\"#\">Cobros</a></nav>",
+      "css": ".ds-nav{font-family:\"Host Grotesk\",ui-sans-serif,system-ui,sans-serif;display:flex;gap:8px;background:var(--bg)}.ds-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--mut);font-size:.9375rem;text-decoration:none;transition:color .15s ease}.ds-nav a:hover,.ds-nav a[aria-current]{color:#fff}.ds-nav a[aria-current]{font-weight:500}.ds-nav a:focus-visible{outline:2px solid var(--light);outline-offset:3px}"
+    },
+    {
+      "name": "Nombres en grande",
+      "kind": "custom",
+      "description": "Lista de clientes o trabajos que se apaga por orden.",
+      "html": "<ul class=\"ds-names\"><li><a class=\"ds-t0\" href=\"#\">Museo del Agua</a></li><li><a class=\"ds-t1\" href=\"#\">Nara Vidal</a></li><li><a class=\"ds-t5\" href=\"#\">Academia Telar</a></li></ul>",
+      "css": ".ds-names{font-family:\"Host Grotesk\",ui-sans-serif,system-ui,sans-serif;margin:0;padding:0;list-style:none;background:var(--bg)}.ds-names li{padding:13px 0 16px;border-top:1px solid var(--line)}.ds-names a{font-size:3.875rem;line-height:1.02;letter-spacing:-.04em;text-decoration:none;transition:color .15s ease}.ds-t0{color:#fff}.ds-t1{color:#c4c4c8}.ds-t5{color:#77777c}.ds-names a:hover,.ds-names a:focus-visible{color:#fff}.ds-names a:hover{text-decoration:underline;text-decoration-thickness:2px}.ds-names a:focus-visible{outline:2px solid var(--light);outline-offset:3px}"
+    },
+    {
+      "name": "Campo de píxeles",
+      "kind": "custom",
+      "description": "Muestra estática de cobrado, pendiente y vencido. El real se pinta en canvas con campo.js.",
+      "html": "<svg class=\"ds-campo\" viewBox=\"0 0 260 90\" role=\"img\" aria-label=\"Ejemplo: cobrado, pendiente y vencido\"><rect x=\"0\" y=\"14\" width=\"8.5\" height=\"8.5\" fill=\"rgb(155,155,157)\"/><rect x=\"0\" y=\"24\" width=\"8.5\" height=\"8.5\" fill=\"rgb(198,198,200)\"/><rect x=\"0\" y=\"34\" width=\"8.5\" height=\"8.5\" fill=\"rgb(230,230,232)\"/><rect x=\"0\" y=\"44\" width=\"8.5\" height=\"8.5\" fill=\"rgb(244,244,246)\"/><rect x=\"0\" y=\"54\" width=\"8.5\" height=\"8.5\" fill=\"rgb(236,236,238)\"/><rect x=\"0\" y=\"64\" width=\"8.5\" height=\"8.5\" fill=\"rgb(208,208,210)\"/><rect x=\"10\" y=\"14\" width=\"8.5\" height=\"8.5\" fill=\"rgb(202,202,204)\"/><rect x=\"10\" y=\"24\" width=\"8.5\" height=\"8.5\" fill=\"rgb(232,232,234)\"/><rect x=\"10\" y=\"34\" width=\"8.5\" height=\"8.5\" fill=\"rgb(244,244,246)\"/><rect x=\"10\" y=\"44\" width=\"8.5\" height=\"8.5\" fill=\"rgb(234,234,236)\"/><rect x=\"10\" y=\"54\" width=\"8.5\" height=\"8.5\" fill=\"rgb(205,205,207)\"/><rect x=\"10\" y=\"64\" width=\"8.5\" height=\"8.5\" fill=\"rgb(163,163,165)\"/><rect x=\"20\" y=\"14\" width=\"8.5\" height=\"8.5\" fill=\"rgb(234,234,236)\"/><rect x=\"20\" y=\"24\" width=\"8.5\" height=\"8.5\" fill=\"rgb(244,244,246)\"/><rect x=\"20\" y=\"34\" width=\"8.5\" height=\"8.5\" fill=\"rgb(232,232,234)\"/><rect x=\"20\" y=\"44\" width=\"8.5\" height=\"8.5\" fill=\"rgb(201,201,203)\"/><rect x=\"20\" y=\"54\" width=\"8.5\" height=\"8.5\" fill=\"rgb(159,159,161)\"/><rect x=\"20\" y=\"64\" width=\"8.5\" height=\"8.5\" fill=\"rgb(116,116,118)\"/><rect x=\"30\" y=\"14\" width=\"8.5\" height=\"8.5\" fill=\"rgb(244,244,246)\"/><rect x=\"30\" y=\"24\" width=\"8.5\" height=\"8.5\" fill=\"rgb(229,229,231)\"/><rect x=\"30\" y=\"34\" width=\"8.5\" height=\"8.5\" fill=\"rgb(197,197,199)\"/><rect x=\"30\" y=\"44\" width=\"8.5\" height=\"8.5\" fill=\"rgb(154,154,156)\"/><rect x=\"30\" y=\"54\" width=\"8.5\" height=\"8.5\" fill=\"rgb(112,112,114)\"/><rect x=\"30\" y=\"64\" width=\"8.5\" height=\"8.5\" fill=\"rgb(80,80,82)\"/><rect x=\"40\" y=\"14\" width=\"8.5\" height=\"8.5\" fill=\"rgb(227,227,229)\"/><rect x=\"40\" y=\"24\" width=\"8.5\" height=\"8.5\" fill=\"rgb(193,193,195)\"/><rect x=\"40\" y=\"34\" width=\"8.5\" height=\"8.5\" fill=\"rgb(150,150,152)\"/><rect x=\"40\" y=\"44\" width=\"8.5\" height=\"8.5\" fill=\"rgb(108,108,110)\"/><rect x=\"40\" y=\"54\" width=\"8.5\" height=\"8.5\" fill=\"rgb(77,77,79)\"/><rect x=\"40\" y=\"64\" width=\"8.5\" height=\"8.5\" fill=\"rgb(66,66,68)\"/><rect x=\"50\" y=\"14\" width=\"8.5\" height=\"8.5\" fill=\"rgb(189,189,191)\"/><rect x=\"50\" y=\"24\" width=\"8.5\" height=\"8.5\" fill=\"rgb(145,145,147)\"/><rect x=\"50\" y=\"34\" width=\"8.5\" height=\"8.5\" fill=\"rgb(104,104,106)\"/><rect x=\"50\" y=\"44\" width=\"8.5\" height=\"8.5\" fill=\"rgb(75,75,77)\"/><rect x=\"50\" y=\"54\" width=\"8.5\" height=\"8.5\" fill=\"rgb(66,66,68)\"/><rect x=\"50\" y=\"64\" width=\"8.5\" height=\"8.5\" fill=\"rgb(79,79,81)\"/><rect x=\"60\" y=\"14\" width=\"8.5\" height=\"8.5\" fill=\"rgb(141,141,143)\"/><rect x=\"60\" y=\"24\" width=\"8.5\" height=\"8.5\" fill=\"rgb(101,101,103)\"/><rect x=\"60\" y=\"34\" width=\"8.5\" height=\"8.5\" fill=\"rgb(73,73,75)\"/><rect x=\"60\" y=\"44\" width=\"8.5\" height=\"8.5\" fill=\"rgb(66,66,68)\"/><rect x=\"60\" y=\"54\" width=\"8.5\" height=\"8.5\" fill=\"rgb(81,81,83)\"/><rect x=\"60\" y=\"64\" width=\"8.5\" height=\"8.5\" fill=\"rgb(114,114,116)\"/><rect x=\"70\" y=\"14\" width=\"8.5\" height=\"8.5\" fill=\"rgb(97,97,99)\"/><rect x=\"70\" y=\"24\" width=\"8.5\" height=\"8.5\" fill=\"rgb(72,72,74)\"/><rect x=\"70\" y=\"34\" width=\"8.5\" height=\"8.5\" fill=\"rgb(67,67,69)\"/><rect x=\"70\" y=\"44\" width=\"8.5\" height=\"8.5\" fill=\"rgb(83,83,85)\"/><rect x=\"70\" y=\"54\" width=\"8.5\" height=\"8.5\" fill=\"rgb(118,118,120)\"/><rect x=\"70\" y=\"64\" width=\"8.5\" height=\"8.5\" fill=\"rgb(161,161,163)\"/><rect x=\"80\" y=\"14\" width=\"8.5\" height=\"8.5\" fill=\"rgb(70,70,72)\"/><rect x=\"80\" y=\"24\" width=\"8.5\" height=\"8.5\" fill=\"rgb(68,68,70)\"/><rect x=\"80\" y=\"34\" width=\"8.5\" height=\"8.5\" fill=\"rgb(86,86,88)\"/><rect x=\"80\" y=\"44\" width=\"8.5\" height=\"8.5\" fill=\"rgb(122,122,124)\"/><rect x=\"80\" y=\"54\" width=\"8.5\" height=\"8.5\" fill=\"rgb(165,165,167)\"/><rect x=\"80\" y=\"64\" width=\"8.5\" height=\"8.5\" fill=\"rgb(206,206,208)\"/><rect x=\"90\" y=\"14\" width=\"8.5\" height=\"8.5\" fill=\"rgb(69,69,71)\"/><rect x=\"90\" y=\"24\" width=\"8.5\" height=\"8.5\" fill=\"rgb(89,89,91)\"/><rect x=\"90\" y=\"34\" width=\"8.5\" height=\"8.5\" fill=\"rgb(126,126,128)\"/><rect x=\"90\" y=\"44\" width=\"8.5\" height=\"8.5\" fill=\"rgb(170,170,172)\"/><rect x=\"90\" y=\"54\" width=\"8.5\" height=\"8.5\" fill=\"rgb(210,210,212)\"/><rect x=\"90\" y=\"64\" width=\"8.5\" height=\"8.5\" fill=\"rgb(237,237,239)\"/><rect x=\"103.8\" y=\"17.8\" width=\"2.4\" height=\"2.4\" fill=\"rgb(134,134,136)\"/><rect x=\"103.3\" y=\"27.3\" width=\"3.3\" height=\"3.3\" fill=\"rgb(158,158,160)\"/><rect x=\"102.8\" y=\"36.8\" width=\"4.4\" height=\"4.4\" fill=\"rgb(185,185,187)\"/><rect x=\"102.4\" y=\"46.4\" width=\"5.3\" height=\"5.3\" fill=\"rgb(209,209,211)\"/><rect x=\"102.1\" y=\"56.1\" width=\"5.9\" height=\"5.9\" fill=\"rgb(225,225,227)\"/><rect x=\"102\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(227,227,229)\"/><rect x=\"113.3\" y=\"17.3\" width=\"3.4\" height=\"3.4\" fill=\"rgb(160,160,162)\"/><rect x=\"112.8\" y=\"26.8\" width=\"4.5\" height=\"4.5\" fill=\"rgb(188,188,190)\"/><rect x=\"112.3\" y=\"36.3\" width=\"5.4\" height=\"5.4\" fill=\"rgb(211,211,213)\"/><rect x=\"112\" y=\"46\" width=\"5.9\" height=\"5.9\" fill=\"rgb(225,225,227)\"/><rect x=\"112\" y=\"56\" width=\"6\" height=\"6\" fill=\"rgb(227,227,229)\"/><rect x=\"112.2\" y=\"66.2\" width=\"5.5\" height=\"5.5\" fill=\"rgb(215,215,217)\"/><rect x=\"122.7\" y=\"16.7\" width=\"4.6\" height=\"4.6\" fill=\"rgb(190,190,192)\"/><rect x=\"122.3\" y=\"26.3\" width=\"5.4\" height=\"5.4\" fill=\"rgb(213,213,215)\"/><rect x=\"122\" y=\"36\" width=\"5.9\" height=\"5.9\" fill=\"rgb(226,226,228)\"/><rect x=\"122\" y=\"46\" width=\"5.9\" height=\"5.9\" fill=\"rgb(226,226,228)\"/><rect x=\"122.3\" y=\"56.3\" width=\"5.4\" height=\"5.4\" fill=\"rgb(213,213,215)\"/><rect x=\"122.7\" y=\"66.7\" width=\"4.6\" height=\"4.6\" fill=\"rgb(191,191,193)\"/><rect x=\"132.2\" y=\"16.2\" width=\"5.5\" height=\"5.5\" fill=\"rgb(215,215,217)\"/><rect x=\"132\" y=\"26\" width=\"6\" height=\"6\" fill=\"rgb(227,227,229)\"/><rect x=\"132\" y=\"36\" width=\"5.9\" height=\"5.9\" fill=\"rgb(226,226,228)\"/><rect x=\"132.3\" y=\"46.3\" width=\"5.4\" height=\"5.4\" fill=\"rgb(211,211,213)\"/><rect x=\"132.8\" y=\"56.8\" width=\"4.5\" height=\"4.5\" fill=\"rgb(188,188,190)\"/><rect x=\"133.3\" y=\"67.3\" width=\"3.4\" height=\"3.4\" fill=\"rgb(161,161,163)\"/><rect x=\"142\" y=\"16\" width=\"6\" height=\"6\" fill=\"rgb(227,227,229)\"/><rect x=\"142.1\" y=\"26.1\" width=\"5.9\" height=\"5.9\" fill=\"rgb(225,225,227)\"/><rect x=\"142.4\" y=\"36.4\" width=\"5.3\" height=\"5.3\" fill=\"rgb(209,209,211)\"/><rect x=\"142.8\" y=\"46.8\" width=\"4.4\" height=\"4.4\" fill=\"rgb(185,185,187)\"/><rect x=\"143.3\" y=\"57.3\" width=\"3.3\" height=\"3.3\" fill=\"rgb(158,158,160)\"/><rect x=\"143.8\" y=\"67.8\" width=\"2.4\" height=\"2.4\" fill=\"rgb(135,135,137)\"/><rect x=\"152.1\" y=\"16.1\" width=\"5.8\" height=\"5.8\" fill=\"rgb(224,224,226)\"/><rect x=\"152.4\" y=\"26.4\" width=\"5.2\" height=\"5.2\" fill=\"rgb(207,207,209)\"/><rect x=\"152.9\" y=\"36.9\" width=\"4.3\" height=\"4.3\" fill=\"rgb(183,183,185)\"/><rect x=\"153.4\" y=\"47.4\" width=\"3.2\" height=\"3.2\" fill=\"rgb(155,155,157)\"/><rect x=\"153.8\" y=\"57.8\" width=\"2.4\" height=\"2.4\" fill=\"rgb(133,133,135)\"/><rect x=\"154.1\" y=\"68.1\" width=\"1.9\" height=\"1.9\" fill=\"rgb(120,120,122)\"/><rect x=\"162.4\" y=\"16.4\" width=\"5.1\" height=\"5.1\" fill=\"rgb(205,205,207)\"/><rect x=\"162.9\" y=\"26.9\" width=\"4.2\" height=\"4.2\" fill=\"rgb(180,180,182)\"/><rect x=\"163.4\" y=\"37.4\" width=\"3.1\" height=\"3.1\" fill=\"rgb(153,153,155)\"/><rect x=\"163.9\" y=\"47.9\" width=\"2.3\" height=\"2.3\" fill=\"rgb(131,131,133)\"/><rect x=\"164.1\" y=\"58.1\" width=\"1.8\" height=\"1.8\" fill=\"rgb(119,119,121)\"/><rect x=\"164.1\" y=\"68.1\" width=\"1.9\" height=\"1.9\" fill=\"rgb(121,121,123)\"/><rect x=\"173\" y=\"17\" width=\"4.1\" height=\"4.1\" fill=\"rgb(177,177,179)\"/><rect x=\"173.5\" y=\"27.5\" width=\"3\" height=\"3\" fill=\"rgb(150,150,152)\"/><rect x=\"173.9\" y=\"37.9\" width=\"2.2\" height=\"2.2\" fill=\"rgb(129,129,131)\"/><rect x=\"174.1\" y=\"48.1\" width=\"1.8\" height=\"1.8\" fill=\"rgb(119,119,121)\"/><rect x=\"174\" y=\"58\" width=\"1.9\" height=\"1.9\" fill=\"rgb(121,121,123)\"/><rect x=\"173.7\" y=\"67.7\" width=\"2.5\" height=\"2.5\" fill=\"rgb(137,137,139)\"/><rect x=\"180\" y=\"14\" width=\"8\" height=\"7\" fill=\"rgb(185,185,187)\"/><rect x=\"180\" y=\"24\" width=\"8\" height=\"7\" fill=\"rgb(225,225,227)\"/><rect x=\"180\" y=\"34\" width=\"8\" height=\"7\" fill=\"rgb(255,255,255)\"/><rect x=\"180\" y=\"44\" width=\"8\" height=\"7\" fill=\"rgb(197,197,199)\"/><rect x=\"180\" y=\"54\" width=\"8\" height=\"7\" fill=\"rgb(221,221,223)\"/><rect x=\"180\" y=\"64\" width=\"8\" height=\"7\" fill=\"rgb(204,204,206)\"/><rect x=\"192\" y=\"12.5\" width=\"9.3\" height=\"7\" fill=\"rgb(164,164,166)\"/><rect x=\"189.2\" y=\"22.8\" width=\"8.1\" height=\"7\" fill=\"rgb(172,172,174)\"/><rect x=\"193.1\" y=\"32.1\" width=\"10.2\" height=\"7\" fill=\"rgb(151,151,153)\"/><rect x=\"191.5\" y=\"44.1\" width=\"9\" height=\"7\" fill=\"rgb(204,204,206)\"/><rect x=\"190.3\" y=\"54.6\" width=\"8.4\" height=\"7\" fill=\"rgb(217,217,219)\"/><rect x=\"189.1\" y=\"65.8\" width=\"8.1\" height=\"7\" fill=\"rgb(249,249,251)\"/><rect x=\"204.1\" y=\"13.4\" width=\"10.7\" height=\"2.2\" fill=\"rgb(195,195,197)\"/><rect x=\"203.8\" y=\"26.7\" width=\"10.5\" height=\"2.2\" fill=\"rgb(238,238,240)\"/><rect x=\"201.2\" y=\"34.1\" width=\"9\" height=\"2.2\" fill=\"rgb(204,204,206)\"/><rect x=\"206\" y=\"47.7\" width=\"12.2\" height=\"2.2\" fill=\"rgb(251,251,253)\"/><rect x=\"201.6\" y=\"50.2\" width=\"9.2\" height=\"7\" fill=\"rgb(153,153,155)\"/><rect x=\"197.6\" y=\"64\" width=\"8.1\" height=\"2.2\" fill=\"rgb(203,203,205)\"/><rect x=\"209.1\" y=\"15.8\" width=\"8.6\" height=\"2.2\" fill=\"rgb(218,218,220)\"/><rect x=\"206.4\" y=\"22.5\" width=\"8.1\" height=\"2.2\" fill=\"rgb(190,190,192)\"/><rect x=\"217.3\" y=\"32.7\" width=\"12.9\" height=\"2.2\" fill=\"rgb(191,191,193)\"/><rect x=\"216.3\" y=\"43.1\" width=\"12.1\" height=\"2.2\" fill=\"rgb(194,194,196)\"/><rect x=\"208.1\" y=\"50.6\" width=\"8.4\" height=\"7\" fill=\"rgb(172,172,174)\"/><rect x=\"211.1\" y=\"62.4\" width=\"9.2\" height=\"2.2\" fill=\"rgb(188,188,190)\"/><rect x=\"219.5\" y=\"10.9\" width=\"9\" height=\"7\" fill=\"rgb(182,182,184)\"/><rect x=\"220.9\" y=\"17.5\" width=\"9.4\" height=\"7\" fill=\"rgb(160,160,162)\"/><rect x=\"220.1\" y=\"32.6\" width=\"9.2\" height=\"2.2\" fill=\"rgb(193,193,195)\"/><rect x=\"230.6\" y=\"36.3\" width=\"15.2\" height=\"7\" fill=\"rgb(152,152,154)\"/><rect x=\"215.1\" y=\"51.5\" width=\"8.1\" height=\"7\" fill=\"rgb(186,186,188)\"/><rect x=\"215.7\" y=\"71.4\" width=\"8.2\" height=\"2.2\" fill=\"rgb(251,251,253)\"/><rect x=\"223\" y=\"15.4\" width=\"8.1\" height=\"2.2\" fill=\"rgb(210,210,212)\"/><rect x=\"242.5\" y=\"20.2\" width=\"16.4\" height=\"7\" fill=\"rgb(183,183,185)\"/><rect x=\"238.7\" y=\"25\" width=\"13.7\" height=\"7\" fill=\"rgb(155,155,157)\"/><rect x=\"242.8\" y=\"34.4\" width=\"16.7\" height=\"7\" fill=\"rgb(152,152,154)\"/><rect x=\"230.3\" y=\"54.5\" width=\"9.5\" height=\"2.2\" fill=\"rgb(205,205,207)\"/><rect x=\"234.2\" y=\"71.7\" width=\"11.1\" height=\"2.2\" fill=\"rgb(243,243,245)\"/></svg>",
+      "css": ".ds-campo{display:block;width:100%;background:var(--bg)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El dinero, píxel a píxel",
+    "overview": "CobrAF es una pantalla negra donde lo único que brilla es lo que importa: cuánto te deben, quién y qué toca hacer. El dinero no se resume en tarjetas ni en gráficas de adorno. Es un campo de píxeles en el que cada uno vale una cantidad fija, y su forma dice si está cobrado, pendiente o vencido.\n\nNo hay ningún color. La jerarquía sale del tamaño de la letra, del peso y del tono de gris. Los nombres de los clientes y los importes son enormes, en una grotesca ligera y apretada; lo demás es pequeño, tranquilo y va separado por filetes de un píxel. La densidad es de herramienta: filas compactas, un botón por fila y ningún contenedor de más.\n\nEl segundo material es el «papel», un gris claro y plano. Lo que se lee va sobre negro. Los formularios de trabajo y de cliente, los mensajes, los diálogos y el acceso van sobre papel, así que el cambio de fondo ya avisa de que ahí se escribe.",
+    "keyCharacteristics": [
+      "Negro y grises casi neutros, sin acento de color.",
+      "Un campo de píxeles que son datos, no decoración.",
+      "Nombres e importes muy grandes, en peso 400 y con interletrado negativo.",
+      "Papel gris claro para escribir; negro para leer.",
+      "Filetes de 1px y esquinas casi rectas (2 a 4px), sin tarjetas.",
+      "El vencimiento se marca con una sola pieza: la etiqueta clara."
+    ],
+    "rules": [
+      {
+        "name": "La regla de ningún color",
+        "body": "No hay matices en ninguna parte: ni acento, ni rojo de error, ni verde de cobrado. Un estado se distingue por el texto que lo nombra, por el peso, por la forma y por la inversión de claro y oscuro.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de la etiqueta única",
+        "body": "La etiqueta clara rellena significa «dinero vencido» y nada más. Un paso atrasado sin pago vencido va en texto normal. En «Hoy», el botón de la fila con un pago vencido por reclamar sube a la vez a acción principal.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla del suelo de los nombres",
+        "body": "Los nombres se apagan uno a uno, de blanco a `tone-5`, y ahí se paran, sea cual sea el largo de la lista. Ese último tono da 4,47:1 sobre negro: pasa el mínimo de 3:1 para texto grande, pero no el de 4,5:1. Por eso `tone-5` nunca se usa en texto pequeño sobre negro.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de grande y ligero",
+        "body": "El tamaño da la importancia, no el peso. Los títulos van en 400; el 500 es para botones, valores y lo elegido, y el 600 sólo para la marca y los errores.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla del apretado",
+        "body": "Cuanto mayor la letra, más cerrado el interletrado: de -0.02em en los apartados a -0.04em en los nombres. Por debajo de 1rem no se toca.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla de los dos materiales",
+        "body": "Sólo hay negro para leer y papel para escribir. Quedan sobre negro dos casos de escritura breve: la nota rápida del historial y los ajustes de la cuenta, con campos transparentes y borde. No hay un tercer plano ni tarjetas dentro de ninguno de los dos.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do: nombrar cada estado con texto y reforzarlo con peso, forma o inversión de claro y oscuro.",
+      "Do: poner sobre papel los formularios, los mensajes y los diálogos nuevos, y dejar en negro lo que se lee.",
+      "Do: calcular cada píxel a partir de importes reales y mostrar cerca las cantidades en texto.",
+      "Do: marcar como ejemplo cualquier campo que no salga de los datos de la cuenta.",
+      "Do: separar con filetes de 1px (`line`) y con espacio.",
+      "Do: cumplir la CSP estricta: los estilos van en `app.css` y los tonos en clases. Las posiciones y medidas calculadas se ponen desde JS con `el.style`.",
+      "Do: respetar `prefers-reduced-motion` también en el lienzo, que no lo hereda del CSS."
+    ],
+    "donts": [
+      "Don't: añadir un matiz para señalar error, éxito, aviso o marca.",
+      "Don't: usar la etiqueta clara para otra cosa que no sea un pago vencido.",
+      "Don't: usar el campo de píxeles como fondo o textura sin datos; si no hay dinero, va dormido.",
+      "Don't: apagar un nombre por debajo de `tone-5`, ni usar ese tono en texto pequeño sobre negro.",
+      "Don't: escribir atributos `style`, bloques `<style>` ni scripts en línea en el HTML o en las plantillas: la CSP los bloquea.",
+      "Don't: meter filas o cifras en tarjetas con borde o sombra."
+    ]
+  }
+}

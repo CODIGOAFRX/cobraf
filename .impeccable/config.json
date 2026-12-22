@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "public/proyecto/cobraf/privacidad/index.html"
+        ],
+        "createdAt": "2026-12-22T10:42:34.990Z",
+        "reason": "Falso positivo medido en Chrome el 2026-12-22: contraste mínimo 8,21:1 sobre #090909 (decidido por Claude)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "grotesk\",ui-sans-serif,system-ui,sans-serif",
+        "createdAt": "2026-12-22T10:42:35.182Z",
+        "reason": "Es Host Grotesk, la fuente declarada en DESIGN.md; el detector corta mal el nombre (decidido por Claude)"
+      }
+    ]
+  }
+}

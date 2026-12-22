@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars*
+*.log
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/reference/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+ACCESO-LOCAL.md

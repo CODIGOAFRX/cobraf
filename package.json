@@ -1,0 +1,24 @@
+{
+  "name": "cobraf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Clientes, trabajos y cobros, con el siguiente paso siempre a la vista.",
+  "scripts": {
+    "dev": "wrangler dev --port 8791 --infer-origin-from-routes=false --local-protocol http",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply cobraf-db --remote",
+    "db:migrate:local": "wrangler d1 migrations apply cobraf-db --local",
+    "check": "node --check src/index.js && node --check src/cartera.js && node --check src/cuentas.js && node --check public/proyecto/cobraf/app.js && node --check public/proyecto/cobraf/campo.js && node --check public/proyecto/cobraf/logica.js && node --test test/logica.test.mjs",
+    "test:api": "node test/api.mjs",
+    "limpia": "wrangler d1 execute cobraf-db --local --command \"DELETE FROM throttle\"",
+    "test:flujo": "node test/flujo.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.2"
+  },
+  "allowScripts": {
+    "workerd@1.20261217.1": true,
+    "esbuild@0.28.2": true
+  }
+}

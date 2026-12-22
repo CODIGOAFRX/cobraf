@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090909">
+<meta name="robots" content="noindex">
+<meta name="description" content="Tus clientes, tus trabajos y lo que te deben, con el siguiente paso siempre a la vista.">
+<title>CobrAF</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=5">
+<script src="app.js?v=5" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="bar" id="bar" hidden>
+  <a class="brand" href="#/hoy">CobrAF</a>
+  <nav aria-label="Secciones">
+    <a href="#/hoy" data-nav="hoy">Hoy</a>
+    <a href="#/trabajos" data-nav="trabajos">Trabajos</a>
+    <a href="#/clientes" data-nav="clientes">Clientes</a>
+    <a href="#/cobros" data-nav="cobros">Cobros</a>
+  </nav>
+  <a class="account" href="#/cuenta" data-nav="cuenta">Cuenta</a>
+  <a class="btn pri" href="#/nuevo">Nuevo trabajo</a>
+</header>
+<p class="sample" id="sample" hidden><span>Estás viendo datos de ejemplo.</span> <button class="btn quiet" data-act="sample-off">Quitarlos</button></p>
+<main id="main" tabindex="-1"></main>
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<div class="vh" id="announcer" aria-live="polite"></div>
+<noscript><p class="nojs">CobrAF necesita JavaScript para funcionar. Actívalo y recarga la página.</p></noscript>
+</body>
+</html>

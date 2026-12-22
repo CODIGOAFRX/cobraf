@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cobraf",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  // Igual que LibretAF: el Worker reclama la ruta en la zona de Cloudflare, sin pasar por Vercel.
+  "routes": [
+    { "pattern": "pedrogomez.dev/proyecto/cobraf*", "zone_name": "pedrogomez.dev" },
+    { "pattern": "www.pedrogomez.dev/proyecto/cobraf*", "zone_name": "pedrogomez.dev" }
+  ],
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [
+    // Los datos se quedan en la UE. preview_database_id es la base local de wrangler dev.
+    { "binding": "DB", "database_name": "cobraf-db", "database_id": "fe5f48ae-17d8-455e-9106-4f089c84fb6a", "preview_database_id": "PENDIENTE", "migrations_dir": "migrations" }
+  ],
+  "durable_objects": { "bindings": [{ "name": "CARTERA", "class_name": "Cartera" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Cartera"] }],
+  // LibretAF vive en la misma zona: se llama por enlace directo entre Workers.
+  // Registro abierto. Si se pone el secreto INVITE, crear cuenta pide ese código.
+  "services": [{ "binding": "LIBRETAF", "service": "libretaf" }],
+  "triggers": { "crons": ["7 * * * *"] },
+  "observability": { "enabled": true }
+}
