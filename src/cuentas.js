@@ -42,6 +42,7 @@ export function cleanText(value, max, multiline = false) {
 export async function signup(request, env) {
     await throttle(env, `signup:${clientIp(request)}`, 5, 24 * 60 * 60, 'Ya se han creado 5 cuentas desde esta red hoy. Prueba mañana.');
     const body = await readJson(request, 2048);
+    if (await signupClosed(env)) throw new HttpError(403, 'El registro está cerrado');
     // Con INVITE puesto, el registro está cerrado: hace falta el código. Sin él, está abierto.
     if (env.INVITE && (await sha256(normalCode(body.invite))) !== (await sha256(normalCode(env.INVITE)))) throw new HttpError(403, 'Ese código de invitación no es válido');
     const username = cleanUsername(body.username);
@@ -74,6 +75,38 @@ export async function login(request, env) {
         await env.DB.prepare('UPDATE users SET tz = ? WHERE id = ?').bind(user.tz, user.id).run();
     }
     return createSession(env, request, user);
+}
+
+// ---------- administración ----------
+
+export async function signupClosed(env) {
+    return Boolean(await env.DB.prepare("SELECT 1 FROM config WHERE key = 'signup' AND value = 'closed'").first());
+}
+
+// Quien administra ve cuentas y fechas. Los clientes y trabajos están en otro sitio y no se tocan aquí.
+export async function adminView(env) {
+    const rows = await env.DB.prepare(
+        'SELECT u.id, u.username, u.name, u.admin, u.created, MAX(s.last_seen) AS seen FROM users u LEFT JOIN sessions s ON s.user_id = u.id GROUP BY u.id ORDER BY u.created DESC LIMIT 1000'
+    ).all();
+    return json({ closed: await signupClosed(env), users: rows.results.map(row => ({ ...row, admin: Boolean(row.admin) })) });
+}
+
+export async function adminSignup(request, env) {
+    const { closed } = await readJson(request, 256);
+    await env.DB.prepare("INSERT INTO config (key, value) VALUES ('signup', ?1) ON CONFLICT(key) DO UPDATE SET value = ?1").bind(closed ? 'closed' : 'open').run();
+    return adminView(env);
+}
+
+export async function adminRemove(env, id) {
+    const user = await env.DB.prepare('SELECT id, admin FROM users WHERE id = ?').bind(id).first();
+    if (!user) throw new HttpError(404, 'Esa cuenta ya no existe');
+    if (user.admin) throw new HttpError(409, 'Una cuenta de administrador no se borra desde aquí');
+    await env.CARTERA.getByName(id, { locationHint: 'weur' }).wipe();
+    await env.DB.batch([
+        env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(id),
+        env.DB.prepare('DELETE FROM users WHERE id = ?').bind(id)
+    ]);
+    return adminView(env);
 }
 
 // ---------- contraseña y recuperación ----------
@@ -160,7 +193,7 @@ export async function sessionAuth(request, env, ctx) {
 }
 
 export function publicUser(user) {
-    return { username: user.username, name: user.name || '', tz: user.tz, biz: user.biz || '', recovery: Boolean(user.recovery_hash) };
+    return { username: user.username, name: user.name || '', tz: user.tz, biz: user.biz || '', recovery: Boolean(user.recovery_hash), admin: Boolean(user.admin) };
 }
 
 export class HttpError extends Error {

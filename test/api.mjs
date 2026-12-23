@@ -46,6 +46,7 @@ try {
     ok('LibretAF sin clave avisa', (await ana('POST', `/jobs/${id}/libretaf`)).status === 409);
     ok('clave de LibretAF con otra forma, rechazada', (await ana('PUT', '/libretaf', { key: 'hola' })).status === 400);
     s = await ana('DELETE', '/sample');
+    ok('quien no administra no llega a la administración', (await ana('GET', '/admin')).status === 404 && (await ana('PUT', '/admin/signup', { closed: true })).status === 404 && (await ana('PATCH', '/me', { name: 'Ana', admin: 1 })).user.admin === false);
     ok('quitar el ejemplo respeta lo tuyo', s.jobs.length === 1 && s.clients.length === 1);
     ok('la exportación lleva todo', (await ana('GET', '/export')).events.length > 0);
     s = await ana('DELETE', `/jobs/${id}`);

@@ -14,6 +14,8 @@ let current = '';        // la ruta pintada
 let campo = null;        // { route, wrap, field }: el campo vivo de la pantalla
 let gateMode = 'login'; // login, signup o recover
 let invited = false;     // si el registro pide invitación
+let closed = false;      // si el registro está cerrado
+let admin = null;        // cuentas y registro, sólo para quien administra
 const drafts = new Map(); // mensajes a medio escribir, por trabajo
 const filters = { state: 'open', kind: '' };
 
@@ -39,6 +41,8 @@ async function api(method, path, body) {
     if (data.jobs) S = data;
     return data;
 }
+
+async function administer(method, path, body) { admin = await api(method, path, body); if (current === '#/admin') render(); }
 
 // Ejecuta un cambio, repinta y, si falla, lo cuenta.
 async function change(method, path, body) {
@@ -198,9 +202,23 @@ const views = {
             ${paid.map(([key, list]) => block(`Cobrado en ${monthName(`${key}-01`)}`, list.sort((a, b) => b.pay.paid_on.localeCompare(a.pay.paid_on)))).join('')}</section>`;
     },
 
+    admin() {
+        if (!S.user.admin) return missing('Esta página no existe', '#/hoy', 'Ir a Hoy');
+        if (!admin) return '<section class="wrap"><h1 class="page" tabindex="-1">Administrar</h1><p class="note" role="status">Cargando las cuentas…</p></section>';
+        const day = time => shortDate(new Intl.DateTimeFormat('en-CA', { timeZone: S.user.tz }).format(time));
+        return `<section class="wrap"><h1 class="page" tabindex="-1">Administrar</h1>
+            <div class="step"><div><h2>${admin.closed ? 'El registro está cerrado' : 'El registro está abierto'}</h2><p>${admin.closed ? 'Nadie puede crear cuentas nuevas. Las que hay siguen funcionando.' : 'Cualquiera puede crear su cuenta.'}</p></div>
+            <button class="btn" data-act="admin-signup">${admin.closed ? 'Abrir el registro' : 'Cerrar el registro'}</button></div>
+            <div class="head"><h2>${plural(admin.users.length, 'cuenta', 'cuentas')}</h2></div>
+            <ul class="pays">${admin.users.map(user => `<li><div><b>${esc(user.username)}</b><span>${user.name ? `${esc(user.name)}. ` : ''}Creada el ${day(user.created)}. ${user.seen ? `Último acceso, ${day(user.seen)}` : 'Sin sesiones abiertas'}</span></div>
+            ${user.admin ? '<span>Administrador</span><span></span>' : `<span></span><button class="btn" data-act="admin-remove" data-id="${user.id}" aria-label="Borrar la cuenta ${esc(user.username)}">Borrar</button>`}</li>`).join('')}</ul>
+            <p class="note">Aquí sólo se ven las cuentas. Los clientes y trabajos de cada una no se pueden consultar.</p></section>`;
+    },
+
     cuenta() {
         const sample = S.clients.some(client => client.sample);
         return `<section class="wrap account-page"><h1 class="page" tabindex="-1">Cuenta</h1>
+            ${S.user.admin ? '<div class="block"><h2>Administrador</h2><p>Puedes ver las cuentas, borrarlas y abrir o cerrar el registro.</p><a class="btn pri" href="#/admin">Administrar CobrAF</a></div>' : ''}
             <form data-form="me" class="block"><h2>Tus datos</h2><p>Salen en los mensajes y en los presupuestos.</p>
                 ${input('name', 'Nombre', S.user.name, 'autocomplete="name" maxlength="60"')}${area('biz', 'Datos para los presupuestos', S.user.biz, 'Dirección, NIF, teléfono o lo que quieras que aparezca.')}
                 <p class="form-error" role="alert"></p><button class="btn pri">Guardar</button></form>
@@ -330,7 +348,7 @@ function gate() {
         ${input('username', 'Correo', '', 'type="email" autocomplete="username" spellcheck="false" required data-msg="Escribe tu correo, con @ y dominio"')}
         ${back ? input('code', 'Código de recuperación', '', 'autocomplete="off" autocapitalize="characters" spellcheck="false" required data-msg="Escribe el código de recuperación"') : ''}
         ${input('password', back ? 'Contraseña nueva' : 'Contraseña', '', `type="password" autocomplete="${up || back ? 'new-password' : 'current-password'}" minlength="8" required data-msg="La contraseña tiene al menos 8 caracteres"`, up || back ? 'Al menos 8 caracteres.' : '')}
-        <p class="form-error" role="alert"></p><div class="foot"><button class="btn ink">${back ? 'Cambiar y entrar' : title}</button>${gateMode === 'login' ? mode('signup', 'Crear una cuenta') + mode('recover', 'He olvidado la contraseña') : mode('login', back ? 'Volver' : 'Ya tengo cuenta')}</div>
+        <p class="form-error" role="alert"></p><div class="foot"><button class="btn ink">${back ? 'Cambiar y entrar' : title}</button>${gateMode === 'login' ? (closed ? '' : mode('signup', 'Crear una cuenta')) + mode('recover', 'He olvidado la contraseña') : mode('login', back ? 'Volver' : 'Ya tengo cuenta')}</div>
         <p class="hint">${up ? 'Al crear la cuenta aceptas cómo se tratan tus datos. ' : ''}<a href="privacidad/">Privacidad</a></p></form></aside></div>`;
 }
 
@@ -344,12 +362,14 @@ function render() {
     current = location.hash || '#/hoy';
     const name = sub && views[sub] ? sub : views[view] ? view : 'hoy';
     paint(current, views[name](id));
-    const section = { trabajo: 'trabajos', cliente: 'clientes', nuevo: '' }[view] ?? view;
+    const section = { trabajo: 'trabajos', cliente: 'clientes', nuevo: '', admin: 'cuenta' }[view] ?? view;
     for (const link of document.querySelectorAll('[data-nav]')) {
         if (link.dataset.nav === section) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
     }
     if (name === 'trabajo' && jobOf(id)) { syncWriter(); loadEvents(id); }
     if (name === 'nuevo' || name === 'editar') syncTotal();
+    if (name === 'admin' && S.user.admin && !admin) attempt(() => administer('GET', '/admin'));
+    if (name !== 'admin') admin = null;
 }
 
 // Cómo volver a encontrar un botón después de repintar.
@@ -587,6 +607,11 @@ const acts = {
     'line-off'(el) { const row = el.closest('.line'); if ($('#lines').children.length > 1) row.remove(); else row.querySelectorAll('input').forEach(box => { box.value = ''; }); syncTotal(); $('[data-act=line-new]').focus(); },
     async sample() { await change('POST', '/sample'); say('Ejemplo cargado. Puedes quitarlo en Cuenta.'); },
     'sample-off': () => confirmDialog('Quitar los datos de ejemplo', 'Se borran los clientes de ejemplo y todos sus trabajos, también los que hayas añadido a esos clientes.', 'Quitar el ejemplo', async () => { await change('DELETE', '/sample'); say('Ejemplo quitado'); }),
+    async 'admin-signup'() { await administer('PUT', '/admin/signup', { closed: !admin.closed }); say(admin.closed ? 'Registro cerrado' : 'Registro abierto'); },
+    'admin-remove'(el) {
+        const user = admin.users.find(item => item.id === el.dataset.id);
+        confirmDialog('Borrar la cuenta', `Se borran la cuenta ${esc(user.username)} y todos sus clientes, trabajos y pagos. No se puede deshacer.`, 'Borrar la cuenta', async () => { await administer('DELETE', `/admin/users/${user.id}`); say('Cuenta borrada'); });
+    },
     async logout() { await api('POST', '/logout'); S = null; drafts.clear(); location.hash = ''; render(); },
     async 'copy-code'(el) { await navigator.clipboard.writeText(el.dataset.id); say('Código copiado'); },
     'gate-mode'(el) { gateMode = el.dataset.id; const mail = $('[name=username]').value; render(); $('[name=username]').value = mail; $('.paper input').focus(); },
@@ -625,6 +650,6 @@ document.addEventListener('visibilitychange', () => {
 // ---------- arranque ----------
 
 try { await api('GET', '/state'); render(); } catch (error) {
-    if (error.status === 401) { invited = (await api('GET', '/gate').catch(() => ({}))).invite; render(); }
+    if (error.status === 401) { ({ invite: invited, closed } = await api('GET', '/gate').catch(() => ({}))); render(); }
     else { main.innerHTML = `<section class="wrap start"><h1 class="big">No se ha podido abrir</h1><p class="under">${esc(error.message)}</p><div class="acts"><a class="btn pri" href="">Probar otra vez</a></div></section>`; }
 }

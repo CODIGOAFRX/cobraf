@@ -13,4 +13,5 @@ Clientes, trabajos y cobros, con el siguiente paso siempre a la vista. Está en 
 - Cada cambio en `app.css` o `app.js` sube su `?v=` en `index.html`.
 - Despliegue: `npm.cmd run db:migrate` si hay migraciones nuevas y `npm.cmd run deploy`. Publicada el 2026-12-22. Sólo cuando Pedro lo pida.
 - Registro abierto. Si hay abusos, `wrangler secret put INVITE` lo cierra y pide ese código al crear cuenta. El aviso está en `privacidad/index.html`: si cambia lo que se guarda, cambia el aviso.
+- Administrador: columna `admin` de `users`, que sólo se pone a mano con `wrangler d1 execute`. Panel en `#/admin`: cuentas y registro abierto o cerrado, nunca los datos de los clientes.
 - Contraseña olvidada: código de recuperación que se enseña una vez. No se manda ningún correo.

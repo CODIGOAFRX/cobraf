@@ -3,8 +3,8 @@
 
 export { Cartera } from './cartera.js';
 import {
-    API, BASE, HttpError, addDays, changePassword, cleanText, clearCookie, json, localDate, login, publicUser,
-    readJson, recover, renewRecovery, sessionAuth, signup, verifyPassword, withCookie, withHeaders
+    API, BASE, HttpError, addDays, adminRemove, adminSignup, adminView, changePassword, cleanText, clearCookie, json, localDate, login, publicUser,
+    readJson, recover, renewRecovery, sessionAuth, signup, signupClosed, verifyPassword, withCookie, withHeaders
 } from './cuentas.js';
 
 const KINDS = ['web', 'music', 'course', 'other'];
@@ -49,7 +49,7 @@ async function route(request, env, ctx, path) {
     if (path === '/signup' && method === 'POST') return signup(request, env);
     if (path === '/login' && method === 'POST') return login(request, env);
     if (path === '/recover' && method === 'POST') return recover(request, env);
-    if (path === '/gate' && method === 'GET') return json({ invite: Boolean(env.INVITE) });
+    if (path === '/gate' && method === 'GET') return json({ invite: Boolean(env.INVITE), closed: await signupClosed(env) });
 
     const auth = await sessionAuth(request, env, ctx);
     const { user } = auth;
@@ -60,6 +60,16 @@ async function route(request, env, ctx, path) {
     let id;
 
     if (path === '/state' && method === 'GET') return state();
+
+    // ---- administración ----
+    if (path === '/admin' || path.startsWith('/admin/')) {
+        if (!user.admin) throw new HttpError(404, 'No existe');
+        if (path === '/admin' && method === 'GET') return adminView(env);
+        if (path === '/admin/signup' && method === 'PUT') return adminSignup(request, env);
+        const found = path.match(/^\/admin\/users\/([a-f0-9-]{36})$/);
+        if (found && method === 'DELETE') return adminRemove(env, found[1]);
+        throw new HttpError(404, 'No existe');
+    }
 
     // ---- cuenta ----
     if (path === '/me' && method === 'PATCH') {
