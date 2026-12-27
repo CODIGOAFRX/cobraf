@@ -274,7 +274,7 @@ function payRow(pay, job, wide = false) {
     const when = pay.paid_on ? `Cobrado el ${shortDate(pay.paid_on)}` : pay.due ? (late ? `<i class="tag">Venció el ${shortDate(pay.due)}</i>` : `Para el ${shortDate(pay.due)}`) : 'Sin fecha';
     const who = clientOf(job.client_id).name;
     return `<li data-fila="${pay.id}" class="${pay.paid_on ? 'paid' : ''}"><div>${wide ? `<a href="#/trabajo/${job.id}">${esc(who)}</a><span>${esc(pay.label)}, ${esc(lower(job.title))}</span>` : `<button class="link" data-act="pay-edit" data-id="${pay.id}" aria-label="Editar ${esc(pay.label)}">${esc(pay.label)}</button>`}<span>${when}</span></div>
-        <b>${money(pay.amount)}</b><button class="btn" data-act="pay" data-id="${pay.id}" aria-label="${pay.paid_on ? 'Deshacer el cobro de' : 'Marcar como cobrado'} ${esc(pay.label)}, ${esc(who)}">${pay.paid_on ? 'Deshacer' : 'Ya cobrado'}</button></li>`;
+        <b>${money(pay.amount)}</b><button class="btn" data-act="pay" data-id="${pay.id}" aria-label="${pay.paid_on ? 'Deshacer el cobro de' : 'Ya cobrado:'} ${esc(pay.label)}, ${esc(who)}">${pay.paid_on ? 'Deshacer' : 'Ya cobrado'}</button></li>`;
 }
 
 function writer(job, client) {
