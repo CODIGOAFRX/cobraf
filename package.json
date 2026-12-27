@@ -9,7 +9,7 @@
     "deploy": "wrangler deploy",
     "db:migrate": "wrangler d1 migrations apply cobraf-db --remote",
     "db:migrate:local": "wrangler d1 migrations apply cobraf-db --local",
-    "check": "node --check src/index.js && node --check src/cartera.js && node --check src/cuentas.js && node --check public/proyecto/cobraf/app.js && node --check public/proyecto/cobraf/campo.js && node --check public/proyecto/cobraf/logica.js && node --test test/logica.test.mjs",
+    "check": "node --check src/index.js && node --check src/cartera.js && node --check src/cuentas.js && node --check public/proyecto/cobraf/app.js && node --check public/proyecto/cobraf/campo.js && node --check public/proyecto/cobraf/transiciones.js && node --check public/proyecto/cobraf/logica.js && node --test test/logica.test.mjs",
     "test:api": "node test/api.mjs",
     "limpia": "wrangler d1 execute cobraf-db --local --command \"DELETE FROM throttle\"",
     "test:flujo": "node test/flujo.mjs"

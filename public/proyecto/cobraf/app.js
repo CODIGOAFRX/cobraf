@@ -4,6 +4,7 @@ import {
     wantsMessage, whatsappNumber
 } from './logica.js';
 import { Campo } from './campo.js';
+import { agitar, cambiarTexto, mirar, repintarFilas, salir } from './transiciones.js';
 
 const API = '/proyecto/cobraf/api';
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -75,7 +76,7 @@ const views = {
         const now = all.filter(({ move }) => move.rank < 4), soon = all.filter(({ move }) => move.rank === 4 && (move.late || move.sort <= addDays(S.today, 7)));
         const rest = all.length - now.length - soon.length, o = overview(S.jobs, S.today), owed = o.open + o.late;
         return `<section class="top">
-            <div class="sum"><h1 tabindex="-1"><span class="vh">Por cobrar: </span>${money(owed)}</h1><p>por cobrar${o.owing ? ` en ${plural(o.owing, 'trabajo', 'trabajos')}` : ''}.<br><span id="unit"></span></p></div>
+            <div class="sum"><h1 tabindex="-1"><span class="vh">Por cobrar: </span><span data-cifra="debe">${money(owed)}</span></h1><p>por cobrar${o.owing ? ` en ${plural(o.owing, 'trabajo', 'trabajos')}` : ''}.<br><span id="unit"></span></p></div>
             ${field(o)}
         </section>
         <section class="wrap"><h2 class="vh">Qué te toca mover</h2>
@@ -91,8 +92,8 @@ const views = {
         list.sort((a, b) => filters.state === 'open' ? order.indexOf(a.id) - order.indexOf(b.id) : b.updated - a.updated);
         const chip = (key, value, name) => `<button type="button" class="chip" data-act="filter" data-key="${key}" data-id="${value}" aria-pressed="${filters[key] === value}">${name}</button>`;
         return `<section class="wrap"><h1 class="page" tabindex="-1">Trabajos</h1>
-            <div class="chips"><div role="group" aria-label="Estado">${chip('state', 'open', 'Abiertos')}${chip('state', 'done', 'Terminados')}</div>
-            <div role="group" aria-label="Tipo">${chip('kind', '', 'Todos')}${KINDS.map(([id, name]) => chip('kind', id, name)).join('')}</div></div>
+            <div class="chips"><div role="group" aria-label="Estado" data-barra="estado">${chip('state', 'open', 'Abiertos')}${chip('state', 'done', 'Terminados')}</div>
+            <div role="group" aria-label="Tipo" data-barra="tipo">${chip('kind', '', 'Todos')}${KINDS.map(([id, name]) => chip('kind', id, name)).join('')}</div></div>
             ${list.length ? `<ul class="names">${list.map((job, i) => jobName(job, i)).join('')}</ul>` : `<p class="note">${filters.state === 'open' ? 'No hay trabajos abiertos de este tipo.' : 'Todavía no hay trabajos terminados de este tipo.'}</p>`}
         </section>`;
     },
@@ -117,7 +118,7 @@ const views = {
         </section>
         <aside class="right">
             ${agreed || shown.open ? `<div class="money">${field(shown, true)}<div class="caps">${agreed
-                ? `<p>Cobrado<b>${money(b.paid)}</b></p>${b.open ? `<p>Pendiente<b>${money(b.open)}</b></p>` : ''}${b.late ? `<p>Vencido<b>${money(b.late)}</b></p>` : ''}`
+                ? `<p>Cobrado<b data-cifra="cobrado-${job.id}">${money(b.paid)}</b></p>${b.open ? `<p>Pendiente<b data-cifra="pendiente-${job.id}">${money(b.open)}</b></p>` : ''}${b.late ? `<p>Vencido<b data-cifra="vencido-${job.id}">${money(b.late)}</b></p>` : ''}`
                 : `<p>${job.stage === 'proposal' ? 'En propuesta' : job.stage === 'lost' ? 'No salió' : 'Sin acordar'}<b>${money(shown.open)}</b></p>`}</div></div>` : ''}
             ${writer(job, client)}
         </aside>
@@ -257,14 +258,14 @@ function field(data, small = false) {
 function moveRow({ job, move }) {
     const client = clientOf(job.client_id), write = !move.missing && move.rank < 4 && wantsMessage(job, S.today);
     const button = move.missing || move.undated ? ['done', 'Planificar'] : write ? ['write', 'Escribir'] : ['done', 'Hecho'];
-    return `<li class="${move.rank === 0 ? 'late' : move.rank > 2 && !move.late ? 'dim' : ''}"><span class="when">${tag(move)}</span><a class="what" href="#/trabajo/${job.id}">${esc(move.step)}</a>
+    return `<li data-fila="${job.id}" class="${move.rank === 0 ? 'late' : move.rank > 2 && !move.late ? 'dim' : ''}"><span class="when">${tag(move)}</span><a class="what" href="#/trabajo/${job.id}">${esc(move.step)}</a>
         <span class="who">${esc(client.name)}, ${esc(lower(job.title))}</span><span class="amount${['idea', 'proposal'].includes(job.stage) ? ' early' : ''}">${stakeText(job)}</span>
         <button class="btn" data-act="${button[0]}" data-id="${job.id}" aria-label="${button[1]}: ${esc(move.step)}, ${esc(client.name)}">${button[1]}</button></li>`;
 }
 
 function jobName(job, i) {
     const client = clientOf(job.client_id), move = nextMove(job, S.today), early = ['idea', 'proposal'].includes(job.stage), amount = move ? stakeText(job, ' de ') : amountOf(job) ? money(amountOf(job)) : '';
-    return `<li class="t${move?.late ? 0 : Math.min(i, 5)}"><a href="#/trabajo/${job.id}">${esc(client.name)}<span class="vh">, ${esc(job.title)}</span></a>
+    return `<li data-fila="${job.id}" class="t${move?.late ? 0 : Math.min(i, 5)}"><a href="#/trabajo/${job.id}">${esc(client.name)}<span class="vh">, ${esc(job.title)}</span></a>
         <div><b>${esc(move ? move.step : job.title)}</b><span>${move ? tag(move) : stageName(job.stage)}${amount ? `${move?.late && !move.planned ? '&ensp;' : early ? '. ' : ', '}${amount}` : ''}</span></div></li>`;
 }
 
@@ -272,7 +273,7 @@ function payRow(pay, job, wide = false) {
     const late = !pay.paid_on && pay.due && pay.due < S.today && ['active', 'delivered', 'closed'].includes(job.stage);
     const when = pay.paid_on ? `Cobrado el ${shortDate(pay.paid_on)}` : pay.due ? (late ? `<i class="tag">Venció el ${shortDate(pay.due)}</i>` : `Para el ${shortDate(pay.due)}`) : 'Sin fecha';
     const who = clientOf(job.client_id).name;
-    return `<li class="${pay.paid_on ? 'paid' : ''}"><div>${wide ? `<a href="#/trabajo/${job.id}">${esc(who)}</a><span>${esc(pay.label)}, ${esc(lower(job.title))}</span>` : `<button class="link" data-act="pay-edit" data-id="${pay.id}" aria-label="Editar ${esc(pay.label)}">${esc(pay.label)}</button>`}<span>${when}</span></div>
+    return `<li data-fila="${pay.id}" class="${pay.paid_on ? 'paid' : ''}"><div>${wide ? `<a href="#/trabajo/${job.id}">${esc(who)}</a><span>${esc(pay.label)}, ${esc(lower(job.title))}</span>` : `<button class="link" data-act="pay-edit" data-id="${pay.id}" aria-label="Editar ${esc(pay.label)}">${esc(pay.label)}</button>`}<span>${when}</span></div>
         <b>${money(pay.amount)}</b><button class="btn" data-act="pay" data-id="${pay.id}" aria-label="${pay.paid_on ? 'Deshacer el cobro de' : 'Marcar como cobrado'} ${esc(pay.label)}, ${esc(who)}">${pay.paid_on ? 'Deshacer' : 'Ya cobrado'}</button></li>`;
 }
 
@@ -281,7 +282,7 @@ function writer(job, client) {
     const made = message(kind, { job, client, user: S.user, today: S.today });
     return `<form class="paper writer" data-job="${job.id}"><div class="field inline"><label for="w-kind">Mensaje</label><select id="w-kind">${options(TEMPLATES, kind)}</select></div>
         <label class="vh" for="w-text">Texto del mensaje</label><textarea id="w-text" rows="11">${esc(draft?.text ?? made.text)}</textarea>
-        <div class="foot"><a class="btn ink" id="w-mail">Abrir en el correo</a><a class="btn" id="w-wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn" data-act="copy">Copiar</button><button type="button" class="btn end" data-act="sent" data-id="${job.id}">Ya lo he enviado</button></div>
+        <div class="foot"><a class="btn ink" id="w-mail">Abrir en el correo</a><a class="btn" id="w-wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn" data-act="copy"><span>Copiar</span></button><button type="button" class="btn end" data-act="sent" data-id="${job.id}">Ya lo he enviado</button></div>
         <p class="hint" id="w-hint"></p></form>`;
 }
 
@@ -376,11 +377,16 @@ function render() {
 const handle = el => el?.dataset?.act && `[data-act="${el.dataset.act}"]${el.dataset.id ? `[data-id="${el.dataset.id}"]` : ''}`;
 
 let painted = '';
+const ORDER = ['hoy', 'trabajos', 'clientes', 'cobros', 'cuenta', 'admin', 'trabajo', 'cliente', 'nuevo'];
+const depth = route => ORDER.indexOf(route.split('/')[1]) + route.split('/').length / 10;
 function paint(route, html) {
     const same = painted === route, active = document.activeElement, keep = same && handle(active);
     const lost = same && main.contains(active);
-    main.innerHTML = html;
-    main.className = route === 'gate' ? 'is-gate' : '';
+    const draw = () => { main.innerHTML = html; };
+    if (same) repintarFilas(main, draw); else draw();
+    // Entre secciones, la pantalla nueva entra desde el lado al que vas en el menú.
+    const going = same || !painted || route === 'gate' || painted === 'gate' ? '' : depth(route) >= depth(painted) ? 'pasa-adelante' : 'pasa-atras';
+    main.className = route === 'gate' ? 'is-gate' : going;
     const first = !painted;
     painted = route;
     document.title = route === 'gate' || route === '#/hoy' ? 'CobrAF' : `${$('h1', main)?.textContent || ''} · CobrAF`;
@@ -488,7 +494,7 @@ function check(el, announce) {
 
 async function send(form, work) {
     const wrong = [...form.elements].filter(el => el.dataset?.error && !check(el));
-    if (wrong.length) { wrong[0].focus(); return; }
+    if (wrong.length) { wrong[0].focus(); agitar(wrong[0]); return; }
     const button = $('.foot .btn, .btn:not([type=button])', form), error = $('.form-error', form);
     if (button.getAttribute('aria-busy') === 'true') return;
     button.setAttribute('aria-busy', 'true');
@@ -589,9 +595,9 @@ const acts = {
     },
     'pay-new': el => payDialog(jobOf(el.dataset.id)),
     'pay-edit'(el) { const id = Number(el.dataset.id), job = S.jobs.find(item => item.payments.some(pay => pay.id === id)); payDialog(job, job.payments.find(pay => pay.id === id)); },
-    async 'pay-delete'(el) { await change('DELETE', `/payments/${el.dataset.id}`); dlg.close(); say('Pago borrado'); },
+    async 'pay-delete'(el) { await salir($(`.pays [data-fila="${el.dataset.id}"]`)); await change('DELETE', `/payments/${el.dataset.id}`); dlg.close(); say('Pago borrado'); },
     async libretaf(el) { await change('POST', `/jobs/${el.dataset.id}/libretaf`); say('Tarea guardada en LibretAF'); },
-    async copy() { await navigator.clipboard.writeText($('#w-text').value); say('Mensaje copiado'); },
+    async copy(el) { await navigator.clipboard.writeText($('#w-text').value); cambiarTexto($('span', el), 'Copiado', 1500); say('Mensaje copiado'); },
     async sent(el) {
         const job = jobOf(el.dataset.id), kind = TEMPLATES.find(item => item[0] === $('#w-kind').value)[1];
         await api('PATCH', `/jobs/${job.id}`, { log: `Mensaje enviado: ${lower(kind)}` });
@@ -617,6 +623,8 @@ const acts = {
     'gate-mode'(el) { gateMode = el.dataset.id; const mail = $('[name=username]').value; render(); $('[name=username]').value = mail; $('.paper input').focus(); },
     print: () => print()
 };
+
+mirar(main);
 
 document.addEventListener('click', event => {
     const el = event.target.closest('[data-act]');
