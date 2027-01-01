@@ -31,3 +31,5 @@ npm run test:flujo # la app entera en Chrome (Windows, con playwright-cli instal
 ```
 
 La fuente es Host Grotesk, con licencia SIL Open Font License (`public/proyecto/cobraf/fonts/OFL.txt`).
+
+© 2027 Pedro Gómez
